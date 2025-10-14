@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board of Directors Discovery Quiz</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+        }
+        
+        /* Mobile responsive styles */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 0.25in;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 16px;
+            }
+            
+            .header-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header-info input {
+                width: 100%;
+            }
+            
+            .scoring-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bar-container {
+                flex-wrap: wrap;
+            }
+            
+            .bar-box {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .rank-select {
+                font-size: 12px;
+                min-width: 70px;
+                padding: 3px 5px;
+            }
+            
+            .answer-option {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .answer-label {
+                margin: 10px 0;
+            }
+            
+            /* Make header stack on mobile */
+            body > div:first-of-type {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+            }
+            
+            body > div:first-of-type button {
+                margin-top: 10px !important;
+                width: 100%;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 0.5in;
+            color: #333;
+            background: #fff;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .logo-container img {
+            max-width: 400px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #0066a1;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #0066a1;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+        }
+        
+        .header-info input {
+            border: none;
+            border-bottom: 2px solid #0066a1;
+            background: transparent;
+            padding: 5px;
+            font-size: 14px;
+            width: 200px;
+        }
+        
+        .instruction-box {
+            background: #e6f2f8;
+            border-left: 4px solid #0066a1;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 3px;
+        }
+        
+        .instruction-box strong {
+            color: #2c3e50;
+        }
+        
+        .question-block {
+            margin: 25px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .question-block h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .answer-option {
+            margin: 10px 0;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            border-radius: 3px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .answer-label {
+            flex: 1;
+            margin: 0 10px;
+        }
+        
+        .letter-badge {
+            font-weight: bold;
+            color: #0066a1;
+            margin-right: 5px;
+        }
+        
+        .rank-select {
+            padding: 5px 10px;
+            border: 2px solid #0066a1;
+            border-radius: 5px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 80px;
+        }
+        
+        .rank-select:focus {
+            outline: none;
+            border-color: #004a73;
+        }
+        
+        .rank-1 { background-color: #d4edda !important; }
+        .rank-2 { background-color: #fff3cd !important; }
+        .rank-3 { background-color: #f8d7da !important; }
+        
+        .scoring-section {
+            background: #fff;
+            border: 2px solid #0066a1;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .scoring-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .score-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .score-letter {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0066a1;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .score-label {
+            flex: 1;
+            font-size: 14px;
+        }
+        
+        .score-display {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #0066a1;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            background: #e6f2f8;
+        }
+        
+        .priority-section {
+            background: #e6f2f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .priority-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: #fff;
+            border-radius: 5px;
+        }
+        
+        .priority-display {
+            padding: 10px;
+            background: #d4edda;
+            border-radius: 5px;
+            margin: 5px 0;
+            font-weight: bold;
+            color: #155724;
+        }
+        
+        .visual-map {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .bar-row {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .bar-label {
+            width: 120px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .bar-container {
+            display: flex;
+            gap: 3px;
+            flex: 1;
+        }
+        
+        .bar-box {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #0066a1;
+            border-radius: 3px;
+            background: #fff;
+            transition: background-color 0.3s;
+        }
+        
+        .bar-box.filled {
+            background: #0066a1;
+        }
+        
+        .bar-number {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .interpretation-box {
+            background: #fff;
+            border: 2px solid #27ae60;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .interpretation-box h3 {
+            color: #27ae60;
+            margin-top: 0;
+        }
+        
+        .interpretation-section {
+            margin: 10px 0;
+        }
+        
+        .interpretation-section strong {
+            color: #2c3e50;
+        }
+        
+        .reflection-box {
+            background: #fef9e7;
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .reflection-box h3 {
+            color: #f39c12;
+            margin-top: 0;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .reflection-item {
+            margin: 15px 0;
+        }
+        
+        .reflection-item input {
+            width: calc(100% - 20px);
+            padding: 8px;
+            border: 2px solid #f39c12;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+        }
+        
+        button {
+            background: #0066a1;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        
+        button:hover {
+            background: #004a73;
+        }
+        
+        .calculate-button {
+            background: #0066a1;
+            font-size: 18px;
+            padding: 15px 40px;
+            margin: 20px 0;
+        }
+        
+        .calculate-button:hover {
+            background: #004a73;
+        }
+        
+        .completion-status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .incomplete {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+        
+        .complete {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="https://www.blueprintmedicines.com/wp-content/themes/Volum8WP/dist/img/svg/logo-dark.svg" alt="Blueprint Medicines - a sanofi company" style="width: 150px; height: auto;">
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+        <div style="flex: 1;">
+            <h1 style="margin-bottom: 5px;">Building Your Board of Directors</h1>
+            <h2 style="color: #7f8c8d; font-style: italic; margin-top: -5px;">Discovery Quiz: What Do You Need Most Right Now?</h2>
+        </div>
+        <button onclick="window.clearAllResponses(); return false;" style="background: #0066a1; padding: 10px 20px; white-space: nowrap; margin-top: 10px; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Clear Responses
+        </button>
+    </div>
+    
+    <div class="header-info">
+        <div>
+            <strong>Your Name:</strong> <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+        <div>
+            <strong>Date:</strong> <input type="text" id="userDate" placeholder="Enter date">
+        </div>
+    </div>
+    
+    <div class="instruction-box">
+        <h3 style="margin-top: 0;">How This Works</h3>
+        <p>This quiz will help you figure out what types of support you need MOST in this season.</p>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+            <li>Read each scenario carefully</li>
+            <li><strong>For each question, rank your TOP 3 choices</strong> using the dropdown menus (1st, 2nd, 3rd)</li>
+            <li>You can select multiple answers that resonate with you</li>
+            <li>When finished, click "Calculate My Results" to see your board priorities</li>
+            <li>The system will automatically tally your scores and create your visual map</li>
+        </ol>
+        <p><strong>Scoring:</strong> 1st choice = 3 points, 2nd choice = 2 points, 3rd choice = 1 point</p>
+        <p><strong>Be honest!</strong> There are no wrong answers - just what's true for YOU.</p>
+    </div>
+
+    <div id="completionStatus" class="completion-status incomplete">
+        Complete all 10 questions by ranking your top 3 choices for each
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question-block">
+        <h3>1. When you think about the next 6-12 months at work, you feel:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Unclear about what direction to take or what skills to develop next
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Like I need someone in my corner who believes in me when I doubt myself
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Fine on my own, but I could use someone to push me or call me out
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Capable but invisible - I need someone to amplify my work
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> A bit isolated - I need to meet new people or expand my network
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Uncertain about my strengths or what makes me unique
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="1" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Like I need deeper expertise in a specific area to move forward
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question-block">
+        <h3>2. Right now, when you're making a career decision, you:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Wish you had someone with more experience to talk it through with
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Second-guess yourself a lot and need encouragement to trust your gut
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Could benefit from honest feedback about blind spots
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Make the decision but wish more people knew about my capabilities
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Feel limited by who I know and wish I had more connections
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Struggle to see yourself clearly or articulate your value
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="2" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Know what you want but lack technical knowledge in that area
+            </label>
+        </div>
+    </div>
+
+    <!-- Questions 3-10 follow the same pattern -->
+    <!-- Question 3 -->
+    <div class="question-block">
+        <h3>3. When you receive critical feedback, you typically:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Appreciate it and want help processing what to do with it
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Take it hard and need someone to remind you you're still capable
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Wish I got MORE of it - I want people to be honest with me
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Wonder if the right people even know about your good work
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Wish you knew someone who could help you pivot or find new opportunities
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Question whether it's true or if you're seeing yourself accurately
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="3" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Want to learn more so you can improve in that specific skill
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question-block">
+        <h3>4. Looking at your current work situation, you feel:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Like you need guidance on navigating this next phase
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Discouraged and need someone to help you see the possibilities
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Too comfortable - no one is challenging you to grow
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Frustrated that your contributions aren't getting noticed
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Stuck in your current circle without access to new opportunities
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Disconnected from your strengths and unsure of your impact
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="4" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Limited by gaps in your knowledge or expertise
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question-block">
+        <h3>5. When you think about professional growth right now, you:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Want strategic advice on what moves to make
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Need someone to remind you that you're capable of more
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Want someone to tell you the hard truths you're avoiding
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Wish more decision-makers knew your name and your work
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Want introductions to people who could open doors
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Need help understanding what you're really good at
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="5" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Want to build deeper expertise in your field
+            </label>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Question 6 -->
+    <div class="question-block">
+        <h3>6. In conversations about your career, you find yourself:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Asking "What would you do in my situation?"
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Saying "I don't know if I can..." or "I'm not sure I'm ready..."
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Wishing someone would tell you what you're NOT seeing
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Frustrated that opportunities go to people with more visibility
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Wondering "How do I even get access to those rooms?"
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Struggling to articulate your unique value or contribution
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="6" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Wanting to learn from someone with deep technical skills
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="question-block">
+        <h3>7. When uncertainty hits, you:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Want perspective from someone who's been through it before
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Feel anxious and need reassurance that you'll be okay
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Could use someone to reality-check your thinking
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Worry your contributions will be overlooked in the shuffle
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Wish you had a broader network to explore other options
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Question whether you're reading the situation correctly
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="7" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Want to develop new skills to stay relevant
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="question-block">
+        <h3>8. If you're honest, what frustrates you most right now is:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Not knowing what the "right" next step is
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Losing confidence in yourself
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> No one giving you real, candid feedback
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Working hard but not getting credit or recognition
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Feeling disconnected from influential people or opportunities
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Not seeing your own patterns or growth clearly
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="8" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Not being as skilled or knowledgeable as you want to be
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="question-block">
+        <h3>9. When you imagine your ideal support person right now, they would:</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Help you think through complex decisions strategically
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Remind you of your potential when you forget
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Tell you the truth even when it's uncomfortable
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Speak up for you in rooms where decisions are made
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Introduce you to people who can help you grow
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Help you see yourself more clearly
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="9" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Teach you skills or share deep expertise
+            </label>
+        </div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="question-block">
+        <h3>10. What would make this season feel more manageable for you?</h3>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="A">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">A)</span> Having a sounding board for navigating uncertainty
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="B">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">B)</span> Someone who believes in me unconditionally
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="C">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">C)</span> Getting honest feedback so I can course-correct
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="D">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">D)</span> Having someone champion my work to others
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="E">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">E)</span> Expanding my network and meeting new people
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="F">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">F)</span> Understanding my strengths and blind spots better
+            </label>
+        </div>
+        <div class="answer-option">
+            <select class="rank-select" data-question="10" data-letter="G">
+                <option value="">Select rank</option>
+                <option value="3">1st choice (3 pts)</option>
+                <option value="2">2nd choice (2 pts)</option>
+                <option value="1">3rd choice (1 pt)</option>
+            </select>
+            <label class="answer-label">
+                <span class="letter-badge">G)</span> Building competence in areas where I feel weak
+            </label>
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="calculate-button" onclick="window.calculateResults(); return false;">Calculate My Results</button>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Scoring Section -->
+    <div class="scoring-section">
+        <h2 style="margin-top: 0; color: #2c3e50;">Your Board Priority Scores</h2>
+        <p>Your scores have been automatically calculated based on your rankings:</p>
+        
+        <div class="scoring-grid">
+            <div class="score-item">
+                <div class="score-letter">A</div>
+                <div class="score-label">
+                    <strong>ADVISOR</strong><br>
+                    <small>Provides wisdom, perspective, strategic guidance</small>
+                </div>
+                <div class="score-display" id="scoreA">0</div>
+            </div>
+            
+            <div class="score-item">
+                <div class="score-letter">B</div>
+                <div class="score-label">
+                    <strong>CHAMPION</strong><br>
+                    <small>Believes in you, encourages you, reminds you of your worth</small>
+                </div>
+                <div class="score-display" id="scoreB">0</div>
+            </div>
+            
+            <div class="score-item">
+                <div class="score-letter">C</div>
+                <div class="score-label">
+                    <strong>TRUTH-TELLER</strong><br>
+                    <small>Gives honest feedback, calls you out, challenges you</small>
+                </div>
+                <div class="score-display" id="scoreC">0</div>
+            </div>
+            
+            <div class="score-item">
+                <div class="score-letter">D</div>
+                <div class="score-label">
+                    <strong>ADVOCATE</strong><br>
+                    <small>Speaks up for you, promotes your work, opens doors</small>
+                </div>
+                <div class="score-display" id="scoreD">0</div>
+            </div>
+            
+            <div class="score-item">
+                <div class="score-letter">E</div>
+                <div class="score-label">
+                    <strong>CONNECTOR</strong><br>
+                    <small>Expands your network, makes introductions</small>
+                </div>
+                <div class="score-display" id="scoreE">0</div>
+            </div>
+            
+            <div class="score-item">
+                <div class="score-letter">F</div>
+                <div class="score-label">
+                    <strong>MIRROR</strong><br>
+                    <small>Helps you see yourself clearly, reflects patterns</small>
+                </div>
+                <div class="score-display" id="scoreF">0</div>
+            </div>
+            
+            <div class="score-item">
+                <div class="score-letter">G</div>
+                <div class="score-label">
+                    <strong>SPECIALIST</strong><br>
+                    <small>Deep expertise in your field, teaches technical skills</small>
+                </div>
+                <div class="score-display" id="scoreG">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Priority Section -->
+    <div class="priority-section">
+        <h2 style="margin-top: 0; color: #2c3e50;">Your Top 3 Board Priorities</h2>
+        <p>Based on your scores, here are your top priorities:</p>
+        
+        <div id="priorityDisplay">
+            <div class="priority-display">Complete the quiz and click "Calculate My Results" to see your priorities</div>
+        </div>
+    </div>
+
+    <!-- Visual Map -->
+    <div class="visual-map">
+        <h2 style="margin-top: 0; color: #2c3e50;">Visual Board Priority Map</h2>
+        <p style="margin-bottom: 25px;">Your visual representation based on calculated scores:</p>
+        
+        <div class="bar-row">
+            <div class="bar-label">ADVISOR</div>
+            <div class="bar-container" id="barA"></div>
+            <span class="bar-number" id="barNumberA">0</span>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">CHAMPION</div>
+            <div class="bar-container" id="barB"></div>
+            <span class="bar-number" id="barNumberB">0</span>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">TRUTH-TELLER</div>
+            <div class="bar-container" id="barC"></div>
+            <span class="bar-number" id="barNumberC">0</span>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">ADVOCATE</div>
+            <div class="bar-container" id="barD"></div>
+            <span class="bar-number" id="barNumberD">0</span>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">CONNECTOR</div>
+            <div class="bar-container" id="barE"></div>
+            <span class="bar-number" id="barNumberE">0</span>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">MIRROR</div>
+            <div class="bar-container" id="barF"></div>
+            <span class="bar-number" id="barNumberF">0</span>
+        </div>
+        
+        <div class="bar-row">
+            <div class="bar-label">SPECIALIST</div>
+            <div class="bar-container" id="barG"></div>
+            <span class="bar-number" id="barNumberG">0</span>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <strong>What do you notice about your visual map?</strong>
+            <textarea id="mapReflection" placeholder="Reflect on patterns you see in your scores..."></textarea>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Interpretations -->
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is ADVISOR (A)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Strategic guidance and perspective from someone with experience navigating situations like yours.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You're facing decisions or uncertainty and need help thinking through your options. You value wisdom over cheerleading.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> Someone 5-10 years ahead of you in their career, a former manager, a senior colleague, or someone who's navigated similar challenges.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Identify one person who has the perspective you need and schedule a coffee chat or virtual meeting to talk through your situation.
+        </div>
+    </div>
+
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is CHAMPION (B)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Someone who believes in you unconditionally and reminds you of your capabilities when you doubt yourself.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You're in a season where confidence is shaky. You need encouragement and someone who sees your potential clearly.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> A friend, family member, trusted colleague, or mentor who knows your strengths and isn't afraid to remind you of them.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Reach out to someone who lifts you up and let them know you need their encouragement right now. Be specific: "I'm doubting myself and need you to remind me what I'm good at."
+        </div>
+    </div>
+
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is TRUTH-TELLER (C)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Honest, direct feedback - even when it's hard to hear. Someone who will challenge you and call out your blind spots.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You're ready to grow but need someone to push you beyond your comfort zone. You value candor over comfort.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> A trusted colleague, manager, or friend who cares enough to be honest and won't sugarcoat feedback.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Ask someone you trust: "I need honest feedback about [specific area]. Can you tell me what you really see - even if it's hard to hear?"
+        </div>
+    </div>
+
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is ADVOCATE (D)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Someone who speaks up for you in rooms you're not in, promotes your work, and champions your name to decision-makers.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You're doing good work but it's not getting the visibility it deserves. You need someone to amplify your contributions.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> A manager, senior leader, or well-connected colleague who has influence and sees your value.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Identify someone who could advocate for you and make sure they know about your current work and goals. Share updates, ask for feedback, and give them something to champion.
+        </div>
+    </div>
+
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is CONNECTOR (E)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Someone who expands your network, makes strategic introductions, and opens doors to new opportunities.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You feel limited by who you know. You need access to new circles, different perspectives, or people who can help you grow.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> Someone with a broad network, a colleague in a different department, someone active in professional organizations, or a natural relationship-builder.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Identify one person who knows people you'd like to meet and say: "I'm trying to expand my network in [area]. Could you introduce me to someone who might be helpful?"
+        </div>
+    </div>
+
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is MIRROR (F)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Someone who helps you see yourself clearly - your patterns, your strengths, your blind spots, and your growth.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You're struggling to see yourself objectively. You need someone who can reflect back what they observe without judgment.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> A coach, therapist, deeply intuitive friend, or mentor who asks great questions and helps you process.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Consider working with a professional coach (Modern Health offers coaching!) or schedule time with someone who helps you gain clarity about yourself.
+        </div>
+    </div>
+
+    <div class="interpretation-box">
+        <h3>If Your Highest Score is SPECIALIST (G)</h3>
+        <div class="interpretation-section">
+            <strong>What you need:</strong> Deep expertise in a specific area - someone who can teach you technical skills, industry knowledge, or specialized competence.
+        </div>
+        <div class="interpretation-section">
+            <strong>Why it matters:</strong> You know what you need to learn and you need someone with deep knowledge to help you build that expertise.
+        </div>
+        <div class="interpretation-section">
+            <strong>Who to look for:</strong> A subject matter expert in your field, someone with the technical skills you want to develop, or a thought leader in your area.
+        </div>
+        <div class="interpretation-section">
+            <strong>Your first move:</strong> Identify one person with the expertise you need and reach out to learn from them. Ask specific questions, request resources, or see if they'd be willing to mentor you in that area.
+        </div>
+    </div>
+
+    <!-- Final Reflection -->
+    <div class="reflection-box">
+        <h3>Reflection: What This Means for You</h3>
+        
+        <div style="margin: 15px 0;">
+            <strong>Based on my quiz results, here's what I'm realizing about what I need most right now:</strong>
+            <textarea id="finalReflection" placeholder="Write your reflections here..."></textarea>
+        </div>
+        
+        <div class="reflection-item">
+            <strong>One person who could fill my #1 board priority role is:</strong>
+            <input type="text" id="personName" placeholder="Write their name">
+        </div>
+        
+        <div class="reflection-item">
+            <strong>Why them:</strong>
+            <input type="text" id="whyThem" placeholder="What makes them the right person?">
+        </div>
+        
+        <div class="reflection-item">
+            <strong>My first move to activate this relationship:</strong>
+            <input type="text" id="firstMove" placeholder="What specific action will you take?">
+        </div>
+    </div>
+
+    <div style="text-align: center; padding: 30px; background: #ecf0f1; border-radius: 8px; margin-top: 30px;">
+        <h3 style="color: #2c3e50; margin-top: 0;">Now let's identify your full Board of Directors...</h3>
+        <p style="font-size: 16px; color: #555;">Continue to the next section of your worksheet to map out all the people and resources on your board.</p>
+    </div>
+
+    <div class="button-container no-print">
+        <button onclick="window.print()">Download This Worksheet</button>
+    </div>
+
+    <script>
+        // Define functions IMMEDIATELY on window object - before DOM loads
+        console.log('Script loading...');
+        
+        const roleNames = {
+            'A': 'ADVISOR',
+            'B': 'CHAMPION',
+            'C': 'TRUTH-TELLER',
+            'D': 'ADVOCATE',
+            'E': 'CONNECTOR',
+            'F': 'MIRROR',
+            'G': 'SPECIALIST'
+        };
+
+        // Make clearAllResponses globally accessible IMMEDIATELY
+        window.clearAllResponses = function() {
+            console.log('Clear All Responses clicked!');
+            if (!confirm('Are you sure you want to clear all your responses? This cannot be undone.')) {
+                return false;
+            }
+            
+            // Clear all dropdown selections
+            document.querySelectorAll('.rank-select').forEach(select => {
+                select.value = '';
+                select.classList.remove('rank-1', 'rank-2', 'rank-3');
+            });
+            
+            // Clear all text inputs
+            const textInputs = [
+                'userName', 'userDate', 'mapReflection', 
+                'finalReflection', 'personName', 'whyThem', 'firstMove'
+            ];
+            
+            textInputs.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.value = '';
+            });
+            
+            // Reset all scores to 0
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+            letters.forEach(letter => {
+                const scoreEl = document.getElementById(`score${letter}`);
+                const barNumEl = document.getElementById(`barNumber${letter}`);
+                
+                if (scoreEl) scoreEl.textContent = '0';
+                if (barNumEl) barNumEl.textContent = '0';
+                
+                // Clear bar visualization
+                const barContainer = document.getElementById(`bar${letter}`);
+                if (barContainer) {
+                    barContainer.querySelectorAll('.bar-box').forEach(box => {
+                        box.classList.remove('filled');
+                    });
+                }
+            });
+            
+            // Reset priority display
+            const priorityDisplay = document.getElementById('priorityDisplay');
+            if (priorityDisplay) {
+                priorityDisplay.innerHTML = '<div class="priority-display">Complete the quiz and click "Calculate My Results" to see your priorities</div>';
+            }
+            
+            // Clear localStorage
+            try {
+                localStorage.removeItem('boardQuizResponses');
+                localStorage.removeItem('quizScores');
+            } catch (e) {
+                console.log('Could not clear localStorage:', e);
+            }
+            
+            // Update completion status
+            checkCompletion();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            alert('All responses have been cleared!');
+            return false;
+        };
+
+        // Make calculateResults globally accessible IMMEDIATELY
+        window.calculateResults = function() {
+            console.log('Calculate Results clicked!');
+            
+            // Initialize scores
+            const scores = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0 };
+            
+            // Calculate scores from all selections
+            document.querySelectorAll('.rank-select').forEach(select => {
+                if (select.value) {
+                    const letter = select.dataset.letter;
+                    const points = parseInt(select.value);
+                    scores[letter] += points;
+                    console.log(`Adding ${points} points to ${letter}`);
+                }
+            });
+
+            console.log('Final scores:', scores);
+
+            // Update score displays
+            Object.keys(scores).forEach(letter => {
+                const scoreEl = document.getElementById(`score${letter}`);
+                if (scoreEl) scoreEl.textContent = scores[letter];
+            });
+
+            // Update visual bars
+            Object.keys(scores).forEach(letter => {
+                const barContainer = document.getElementById(`bar${letter}`);
+                if (barContainer) {
+                    barContainer.innerHTML = '';
+                    
+                    // Create 30 boxes (max score is 30: 10 questions × 3 points)
+                    for (let i = 0; i < 30; i++) {
+                        const box = document.createElement('div');
+                        box.className = 'bar-box';
+                        if (i < scores[letter]) {
+                            box.classList.add('filled');
+                        }
+                        barContainer.appendChild(box);
+                    }
+                }
+                
+                const barNumEl = document.getElementById(`barNumber${letter}`);
+                if (barNumEl) barNumEl.textContent = scores[letter];
+            });
+
+            // Determine top 3 priorities
+            const sortedScores = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .filter(([, score]) => score > 0);
+
+            // Display priorities
+            const priorityDisplay = document.getElementById('priorityDisplay');
+            if (!priorityDisplay) {
+                console.log('Could not find priorityDisplay element');
+                return false;
+            }
+            
+            if (sortedScores.length === 0) {
+                priorityDisplay.innerHTML = '<div class="priority-display" style="background: #fff3cd; color: #856404;">Please complete the quiz by ranking your choices.</div>';
+                return false;
+            }
+
+            priorityDisplay.innerHTML = '';
+            
+            const labels = ['#1 Priority (Highest Score)', '#2 Priority', '#3 Priority'];
+            sortedScores.slice(0, 3).forEach(([letter, score], index) => {
+                const div = document.createElement('div');
+                div.className = 'priority-display';
+                div.innerHTML = `<strong>${labels[index]}:</strong> ${roleNames[letter]} (${score} points)`;
+                priorityDisplay.appendChild(div);
+            });
+
+            // Scroll to results
+            const scoringSection = document.querySelector('.scoring-section');
+            if (scoringSection) {
+                scoringSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Auto-save scores to localStorage
+            try {
+                localStorage.setItem('quizScores', JSON.stringify(scores));
+            } catch (e) {
+                console.log('Could not save to localStorage:', e);
+            }
+            
+            console.log('Calculate Results complete!');
+            return false;
+        };
+
+        function updateSelectStyle(select) {
+            select.classList.remove('rank-1', 'rank-2', 'rank-3');
+            if (select.value === '3') select.classList.add('rank-1');
+            else if (select.value === '2') select.classList.add('rank-2');
+            else if (select.value === '1') select.classList.add('rank-3');
+        }
+
+        function checkCompletion() {
+            const totalQuestions = 10;
+            let completedQuestions = 0;
+
+            for (let q = 1; q <= totalQuestions; q++) {
+                const selects = document.querySelectorAll(`[data-question="${q}"]`);
+                const answered = Array.from(selects).some(s => s.value !== '');
+                if (answered) completedQuestions++;
+            }
+
+            const statusDiv = document.getElementById('completionStatus');
+            if (statusDiv) {
+                if (completedQuestions === totalQuestions) {
+                    statusDiv.className = 'completion-status complete';
+                    statusDiv.innerHTML = 'All questions completed! Click "Calculate My Results" below';
+                } else {
+                    statusDiv.className = 'completion-status incomplete';
+                    statusDiv.innerHTML = `${completedQuestions}/${totalQuestions} questions completed`;
+                }
+            }
+        }
+
+        // Track selection changes and apply visual feedback
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - initializing worksheet');
+            
+            // DON'T auto-load saved responses - start fresh every time
+            // Clear any saved data on fresh load
+            try {
+                localStorage.removeItem('boardQuizResponses');
+                localStorage.removeItem('quizScores');
+            } catch (e) {
+                console.log('Could not clear localStorage:', e);
+            }
+            
+            // Ensure all selects start empty
+            document.querySelectorAll('.rank-select').forEach(select => {
+                select.value = '';
+                select.addEventListener('change', function() {
+                    console.log('Selection changed:', this.dataset.question, this.dataset.letter, this.value);
+                    updateSelectStyle(this);
+                    checkCompletion();
+                });
+            });
+
+            // Initialize bar containers
+            ['A', 'B', 'C', 'D', 'E', 'F', 'G'].forEach(letter => {
+                const barContainer = document.getElementById(`bar${letter}`);
+                if (barContainer && barContainer.children.length === 0) {
+                    for (let i = 0; i < 30; i++) {
+                        const box = document.createElement('div');
+                        box.className = 'bar-box';
+                        barContainer.appendChild(box);
+                    }
+                }
+            });
+            
+            console.log('Initialization complete');
+            console.log('window.calculateResults is:', typeof window.calculateResults);
+            console.log('window.clearAllResponses is:', typeof window.clearAllResponses);
+        });
+        
+        console.log('Script loaded. Functions defined on window.');
+    </script>
+</body>
+</html>
